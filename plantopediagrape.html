@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plantopedia - All About Grapes</title>
+    <!-- Load Tailwind CSS from CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom CSS for the rainbow border effect on the logo island */
+        .logo-island {
+            position: relative;
+            overflow: hidden;
+        }
+        .logo-island::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            z-index: -1;
+            background: conic-gradient(from 0deg, red, yellow, lime, cyan, blue, magenta, red);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<!-- The body is styled with a dark background and light text for a consistent dark mode theme -->
+<body class="bg-gray-900 text-gray-200 flex flex-col min-h-screen">
+
+   <!-- Dynamic Island Topbar - Matches the other pages for a cohesive look -->
+    <div class="fixed bottom-5 right-0% left-0% flex justify-between items-center z-50">
+
+        <!-- Navigation Links Island -->
+       <br> <div class="bg-black text-white px-6 py-3 rounded-full shadow-lg">
+            <ul class="flex space-x-6">
+                <li>
+                    <!-- The Home link -->
+      <a href="plantopedia.html" class="bg-red-400 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-green-700 transition-colors duration-200 text-lg">
+       home
+        </a>
+                </li>
+                <li>
+                    <!-- The Blog link -->
+                   <a href="plantopediablog.html" class="bg-red-400 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-green-700 transition-colors duration-200 text-lg">
+       blog
+        </a>
+                </li>
+                <li>
+                    <!-- The News link -->
+                  <a href="plantopedianews.html" class="bg-red-400 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-green-700 transition-colors duration-200 text-lg">
+       news
+        </a>
+                       
+                   
+                </li>
+                
+            </ul>
+        </div>
+    </div>
+    <!-- Main Content Container -->
+    <div class="flex-grow container mx-auto p-4 md:p-8 flex flex-col items-center pt-32">
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-6xl font-extrabold text-green-400 mb-4">The Glorious Grape</h1>
+            <p class="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto">Explore the rich history, diverse varieties, and many uses of this ancient and versatile fruit.</p>
+        </header>
+
+        <!-- Main content sections -->
+        <main class="w-full max-w-6xl">
+            <!-- Introduction Section -->
+            <section class="mb-12">
+                <div class="bg-gray-800 rounded-xl shadow-lg p-8">
+                    <h2 class="text-3xl font-bold text-white mb-4">An Ancient Delight</h2>
+                    <p class="text-gray-300 leading-relaxed">
+                        Grapes, the fruit of the woody grapevine, are one of the world's oldest cultivated plants. They have been a staple of human civilization for thousands of years, used for everything from food to wine and medicine. Grapes grow in clusters and can be found in a wide range of colors, from green to black, each with its own unique flavor profile.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Grape Varieties Section -->
+            <section class="mb-12">
+                <h2 class="text-3xl font-bold text-green-400 mb-6 text-center">Popular Varieties</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Concord Grape Card -->
+                    <div class="bg-gray-800 rounded-xl shadow-lg p-6 text-center">
+                        <img src="https://placehold.co/400x300/2d3748/a0aec0?text=Concord+Grapes" alt="Concord Grapes" class="rounded-lg mb-4 w-full h-48 object-cover">
+                        <h3 class="text-xl font-semibold text-white mb-2">Concord</h3>
+                        <p class="text-gray-400 text-sm">A deep purple grape with a thick, slip-skin, known for its bold, "foxy" flavor, perfect for juices and jellies.</p>
+                    </div>
+
+                    <!-- Thompson Seedless Grape Card -->
+                    <div class="bg-gray-800 rounded-xl shadow-lg p-6 text-center">
+                        <img src="https://placehold.co/400x300/2d3748/a0aec0?text=Thompson+Seedless+Grapes" alt="Thompson Seedless Grapes" class="rounded-lg mb-4 w-full h-48 object-cover">
+                        <h3 class="text-xl font-semibold text-white mb-2">Thompson Seedless</h3>
+                        <p class="text-gray-400 text-sm">The most widely grown table grape, prized for its sweet, mild flavor and lack of seeds.</p>
+                    </div>
+
+                    <!-- Cabernet Sauvignon Grape Card -->
+                    <div class="bg-gray-800 rounded-xl shadow-lg p-6 text-center">
+                        <img src="https://placehold.co/400x300/2d3748/a0aec0?text=Cabernet+Sauvignon+Grapes" alt="Cabernet Sauvignon Grapes" class="rounded-lg mb-4 w-full h-48 object-cover">
+                        <h3 class="text-xl font-semibold text-white mb-2">Cabernet Sauvignon</h3>
+                        <p class="text-gray-400 text-sm">A small, dark grape used primarily in wine production, known for its thick skin and high tannin content.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Health Benefits Section -->
+            <section class="mb-12">
+                <div class="bg-gray-800 rounded-xl shadow-lg p-8">
+                    <h2 class="text-3xl font-bold text-white mb-4">Nutritional Powerhouse</h2>
+                    <ul class="list-disc list-inside space-y-2 text-gray-300 ml-4">
+                        <li>Rich in **resveratrol**, a powerful antioxidant that supports heart health.</li>
+                        <li>High in **Vitamins C and K**, which are important for immune function and blood clotting.</li>
+                        <li>Contain beneficial plant compounds that may help protect against chronic diseases.</li>
+                        <li>A good source of natural energy from their sugars, and hydration from their high water content.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- How to Grow Section -->
+            <section class="mb-12">
+                <div class="bg-gray-800 rounded-xl shadow-lg p-8">
+                    <h2 class="text-3xl font-bold text-white mb-4">Cultivating Your Grapevine</h2>
+                    <p class="text-gray-300 leading-relaxed">
+                        Growing a grapevine can be a long but rewarding process. Grapes need full sun and well-draining soil. It is best to plant a young vine from a reputable nursery. Grapes require regular pruning to control growth, encourage fruit production, and prevent disease. Building a trellis or other support structure is essential to help the vines grow upright and keep the fruit off the ground.
+                    </p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="mt-auto text-center p-4 text-gray-400 text-sm">
+        <p>&copy; 2025 Plantopedia. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

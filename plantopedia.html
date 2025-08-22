@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plantopedia - Home</title>
+    <!-- Load Tailwind CSS from CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .plant-image {
+            aspect-ratio: 1/1;
+            object-fit: cover;
+        }
+        /* Custom CSS for the rainbow border effect on the logo island */
+        .logo-island {
+            position: relative;
+            overflow: hidden;
+        }
+        .logo-island::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            z-index: -1;
+            background: conic-gradient(from 0deg, red, yellow, lime, cyan, blue, magenta, red);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<!-- The body is styled with a dark background and light text for a consistent dark mode theme -->
+<body class="bg-gray-900 text-gray-200 flex flex-col min-h-screen">
+
+   <!-- Dynamic Island Topbar - Matches the other pages for a cohesive look -->
+    <div class="fixed bottom-5 right-0% left-0% flex justify-between items-center z-50">
+
+        <!-- Navigation Links Island -->
+       <br> <div class="bg-black text-white px-6 py-3 rounded-full shadow-lg">
+            <ul class="flex space-x-6">
+                <li>
+                    <!-- The Home link -->
+      <a href="plantopedia.html" class="bg-red-400 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-green-700 transition-colors duration-200 text-lg">
+       home
+        </a>
+                </li>
+                <li>
+                    <!-- The Blog link -->
+                   <a href="plantopediablog.html" class="bg-red-400 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-green-700 transition-colors duration-200 text-lg">
+       blog
+        </a>
+                </li>
+                <li>
+                    <!-- The News link -->
+                  <a href="plantopedianews.html" class="bg-red-400 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-green-700 transition-colors duration-200 text-lg">
+       news
+        </a>
+                       
+                   
+                </li>
+                
+            </ul>
+        </div>
+    </div>
+    <!-- Main Content Container for the Home Page -->
+    <div class="flex-grow container mx-auto p-4 md:p-8 flex flex-col items-center justify-center pt-32 text-center">
+        <!-- Hero Section -->
+        <header class="mb-12">
+            <h1 class="text-4xl md:text-6xl font-extrabold text-green-400 mb-4">Welcome to Plantopedia</h1>
+            <p class="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto">Your ultimate guide to the world of plants. Explore, discover, and learn how to care for your green companions.</p>
+        </header>
+
+        <!-- Call to Action Button -->
+        <a href="plantopediabrowse.html" class="bg-green-600 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-green-700 transition-colors duration-200 text-lg">
+            Explore All Plants
+        </a>
+
+        <!-- Featured Plants Section -->
+        <section class="mt-20 w-full max-w-4xl">
+            <h2 class="text-3xl font-bold text-green-400 mb-6">Featured Plants</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Reusing a simplified card structure to showcase plants -->
+
+<a href="plantopediamango.html" class="plant-card flex items-center bg-gray-800 rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300 p-4"
+               data-search-terms="mango tree tropical fruit mangifera indica">
+                <div class="overflow-hidden rounded-lg w-24 h-24 flex-shrink-0">
+                    <img class="plant-image w-full h-full transition-transform duration-300 hover:scale-105" src="https://placehold.co/600x600/fef08a/a16207?text=Mango+Tree" alt="Image of a Mango Tree">
+                </div>
+                <div class="ml-4 flex-grow">
+                    <h2 class="text-base font-bold text-yellow-400 mb-1">mango tree</h2>
+                </div>
+            </a>
+			 <a href="plantopediagrape.html" class="plant-card flex items-center bg-gray-800 rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300 p-4"
+               data-search-terms="grape vine">
+                <div class="overflow-hidden rounded-lg w-24 h-24 flex-shrink-0">
+                    <img class="plant-image w-full h-full transition-transform duration-300 hover:scale-105" src="https://placehold.co/600x600/fecaca/991b1b?text=Grape+Vine" alt="Image of a Snake Plant">
+                </div>
+                <div class="ml-4 flex-grow">
+                    <h2 class="text-base font-bold text-red-400 mb-1">grape vine</h2>
+                </div>
+            </a>
+
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="mt-auto text-center p-4 text-gray-400 text-sm">
+        <p>&copy; 2025 Plantopedia. All rights reserved.</p>
+    </footer>
+
+    <!-- Popup Modal for under development warning -->
+    <!-- The 'hidden' class keeps it from showing initially -->
+    <div id="development-modal" class="hidden fixed inset-0 bg-gray-900 bg-opacity-75 z-50 flex items-center justify-center transition-opacity duration-300">
+        <div class="bg-gray-800 p-8 rounded-xl shadow-2xl max-w-sm w-full text-center transform transition-all duration-300 scale-95">
+            <h3 class="text-3xl font-bold text-green-400 mb-4">Website Under Development</h3>
+            <p class="text-gray-300 mb-6">This site is a work in progress. Some features may not function as expected. Thank you for your patience!</p>
+            <button id="close-modal-btn" class="bg-green-600 text-white font-bold py-2 px-6 rounded-full hover:bg-green-700 transition-colors duration-200">
+                Got it!
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript to show and hide the popup -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById('development-modal');
+            const closeBtn = document.getElementById('close-modal-btn');
+
+            // Show the modal when the page loads by removing the 'hidden' class
+            modal.classList.remove('hidden');
+
+            // Add a click listener to the close button
+            closeBtn.addEventListener('click', () => {
+                // Hide the modal by adding the 'hidden' class back
+                modal.classList.add('hidden');
+            });
+
+            // Optional: Hide the modal if the user clicks outside the content box
+            modal.addEventListener('click', (event) => {
+                if (event.target === modal) {
+                    modal.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

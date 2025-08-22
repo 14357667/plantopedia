@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plantopedia - News</title>
+    <!-- Load Tailwind CSS from CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .article-image {
+            aspect-ratio: 16/9;
+            object-fit: cover;
+        }
+        /* Custom CSS for the rainbow border effect on the logo island */
+        .logo-island {
+            position: relative;
+            overflow: hidden;
+        }
+        .logo-island::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            z-index: -1;
+            background: conic-gradient(from 0deg, red, yellow, lime, cyan, blue, magenta, red);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<!-- The body is styled with a dark background and light text for a consistent dark mode theme -->
+<body class="bg-gray-900 text-gray-200 flex flex-col min-h-screen">
+
+
+
+        <!-- Dynamic Island Topbar - Matches the other pages for a cohesive look -->
+    <div class="fixed bottom-5 right-0% left-0% flex justify-between items-center z-50">
+
+        <!-- Navigation Links Island -->
+       <br> <div class="bg-black text-white px-6 py-3 rounded-full shadow-lg">
+            <ul class="flex space-x-6">
+                <li>
+                    <!-- The Home link -->
+      <a href="plantopedia.html" class="bg-red-400 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-green-700 transition-colors duration-200 text-lg">
+       home
+        </a>
+                </li>
+                <li>
+                    <!-- The Blog link -->
+                   <a href="plantopediablog.html" class="bg-red-400 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-green-700 transition-colors duration-200 text-lg">
+       blog
+        </a>
+                </li>
+                <li>
+                    <!-- The News link -->
+                  <a href="plantopedianews.html" class="bg-red-400 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-green-700 transition-colors duration-200 text-lg">
+       news
+        </a>
+                       
+                   
+                </li>
+                
+            </ul>
+        </div>
+    </div>
+
+    <!-- Main Content Container for the News Page -->
+    <div class="flex-grow container mx-auto p-4 md:p-8 flex flex-col items-center pt-32">
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-6xl font-extrabold text-green-400 mb-4">Latest News & Updates</h1>
+            <p class="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto">Stay up-to-date with breakthroughs, discoveries, and important announcements in the world of plants.</p>
+        </header>
+
+        <!-- News Article Grid -->
+        <main class="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- First News Article -->
+            <article class="bg-gray-800 rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300 overflow-hidden">
+                <img class="article-image w-full" src="https://placehold.co/600x337/dbeafe/1e40af?text=Plant+Research" alt="Image of a scientist examining a plant">
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-blue-400 mb-2">New Study Reveals Plant Communication</h3>
+                    <p class="text-gray-300 mb-4">A recent study has shed light on how plants communicate with each other through a complex network of chemical signals and fungal interactions.</p>
+                    <a href="#" class="text-green-400 font-bold hover:underline transition-colors duration-200">Read More &rarr;</a>
+                </div>
+            </article>
+
+            <!-- Second News Article -->
+            <article class="bg-gray-800 rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300 overflow-hidden">
+                <img class="article-image w-full" src="https://placehold.co/600x337/fef08a/a16207?text=Urban+Gardening" alt="Image of a vertical urban garden">
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-yellow-400 mb-2">Urban Gardening is on the Rise</h3>
+                    <p class="text-gray-300 mb-4">With innovative vertical gardens and rooftop farms, urban spaces are being transformed into green havens. Find out how you can get started.</p>
+                    <a href="#" class="text-green-400 font-bold hover:underline transition-colors duration-200">Read More &rarr;</a>
+                </div>
+            </article>
+
+            <!-- Third News Article -->
+            <article class="bg-gray-800 rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300 overflow-hidden">
+                <img class="article-image w-full" src="https://placehold.co/600x337/d1fae5/065f46?text=Rare+Plant" alt="Image of a rare, blooming flower">
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-emerald-400 mb-2">Rare Orchid Found in Amazon Rainforest</h3>
+                    <p class="text-gray-300 mb-4">Botanists have discovered a previously unknown species of orchid, showcasing the incredible biodiversity still waiting to be uncovered.</p>
+                    <a href="#" class="text-green-400 font-bold hover:underline transition-colors duration-200">Read More &rarr;</a>
+                </div>
+            </article>
+
+            <!-- Fourth News Article -->
+            <article class="bg-gray-800 rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300 overflow-hidden">
+                <img class="article-image w-full" src="https://placehold.co/600x337/e9d5ff/8b5cf6?text=Gardening+Tech" alt="Image of a person using a smart gardening app">
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-purple-400 mb-2">New App Helps You Care for Plants</h3>
+                    <p class="text-gray-300 mb-4">Technology is making it easier than ever to be a successful plant parent. A new app uses AI to diagnose plant diseases and provide watering reminders.</p>
+                    <a href="#" class="text-green-400 font-bold hover:underline transition-colors duration-200">Read More &rarr;</a>
+                </div>
+            </article>
+
+        </main>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="mt-auto text-center p-4 text-gray-400 text-sm">
+        <p>&copy; 2025 Plantopedia. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

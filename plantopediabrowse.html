@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plantopedia - Search</title>
+    <!-- Load Tailwind CSS from CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .plant-image {
+            aspect-ratio: 1/1;
+            object-fit: cover;
+        }
+        /* Custom CSS for the rainbow border effect on the logo island */
+        .logo-island {
+            position: relative; /* Needed to position the pseudo-element */
+            overflow: hidden; /* Ensures the gradient is contained */
+        }
+        .logo-island::before {
+            content: '';
+            position: absolute;
+            top: -2px; /* Adjust these values to control border thickness */
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            z-index: -1;
+            /* Using a conic-gradient to create a colorful, circular border */
+            background: conic-gradient(from 0deg, red, yellow, lime, cyan, blue, magenta, red);
+            border-radius: 9999px; /* Tailwind's rounded-full */
+        }
+    </style>
+</head>
+<!-- Changed body background to dark gray and text to a light color for dark mode -->
+<body class="bg-gray-900 text-gray-200 flex flex-col min-h-screen">
+
+ 
+
+        <!-- Dynamic Island Topbar - Matches the other pages for a cohesive look -->
+    <div class="fixed bottom-5 right-0% left-0% flex justify-between items-center z-50">
+
+        <!-- Navigation Links Island -->
+       <br> <div class="bg-black text-white px-6 py-3 rounded-full shadow-lg">
+            <ul class="flex space-x-6">
+                <li>
+                    <!-- The Home link -->
+      <a href="plantopedia.html" class="bg-red-400 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-green-700 transition-colors duration-200 text-lg">
+       home
+        </a>
+                </li>
+                <li>
+                    <!-- The Blog link -->
+                   <a href="plantopediablog.html" class="bg-red-400 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-green-700 transition-colors duration-200 text-lg">
+       blog
+        </a>
+                </li>
+                <li>
+                    <!-- The News link -->
+                  <a href="plantopedianews.html" class="bg-red-400 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-green-700 transition-colors duration-200 text-lg">
+       news
+        </a>
+                       
+                   
+                </li>
+                
+            </ul>
+        </div>
+    </div>
+    <!-- Main Content Container -->
+    <div class="flex-grow container mx-auto p-4 md:p-8 flex flex-col items-center justify-center pt-32">
+
+        <!-- Search Bar -->
+        <div class="w-full max-w-2xl px-4 mb-10">
+            <!-- Updated search bar for dark mode -->
+            <input type="text" id="search-bar" oninput="filterPlants()" placeholder="Search for a plant..."
+                    class="w-full px-6 py-4 border border-gray-700 bg-gray-800 text-gray-200 placeholder-gray-500 rounded-full shadow-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200 text-lg">
+        </div>
+
+        <!-- Main Content: A Responsive List of Plant Cards -->
+        <main class="w-full max-w-2xl flex flex-col space-y-4" id="plant-grid">
+            <!-- Plant cards now have a dark background and light text -->
+            <a href="peace-lily.html" class="plant-card flex items-center bg-gray-800 rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300 p-4"
+               data-search-terms="peace lily spathiphyllum wallisii elegant white flowers">
+                <div class="overflow-hidden rounded-lg w-24 h-24 flex-shrink-0">
+                    <img class="plant-image w-full h-full transition-transform duration-300 hover:scale-105" src="https://placehold.co/600x600/dbeafe/1e40af?text=Peace+Lily" alt="Image of a Peace Lily">
+                </div>
+                <div class="ml-4 flex-grow">
+                    <h2 class="text-base font-bold text-blue-400 mb-1">peace lily</h2>
+                </div>
+            </a>
+            
+            <a href="plantopediamango.html" class="plant-card flex items-center bg-gray-800 rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300 p-4"
+               data-search-terms="mango tree tropical fruit mangifera indica">
+                <div class="overflow-hidden rounded-lg w-24 h-24 flex-shrink-0">
+                    <img class="plant-image w-full h-full transition-transform duration-300 hover:scale-105" src="https://placehold.co/600x600/fef08a/a16207?text=Mango+Tree" alt="Image of a Mango Tree">
+                </div>
+                <div class="ml-4 flex-grow">
+                    <h2 class="text-base font-bold text-yellow-400 mb-1">mango tree</h2>
+                </div>
+            </a>
+            
+            <a href="cactus.html" class="plant-card flex items-center bg-gray-800 rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300 p-4"
+               data-search-terms="cactus echinocactus grusonii succulent spiny desert">
+                <div class="overflow-hidden rounded-lg w-24 h-24 flex-shrink-0">
+                    <img class="plant-image w-full h-full transition-transform duration-300 hover:scale-105" src="https://placehold.co/600x600/d1fae5/065f46?text=Cactus" alt="Image of a Cactus">
+                </div>
+                <div class="ml-4 flex-grow">
+                    <h2 class="text-base font-bold text-emerald-400 mb-1">cactus</h2>
+                </div>
+            </a>
+
+            <a href="periwinkle.html" class="plant-card flex items-center bg-gray-800 rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300 p-4"
+               data-search-terms="periwinkle plant vinca major minor evergreen flowers groundcover">
+                <div class="overflow-hidden rounded-lg w-24 h-24 flex-shrink-0">
+                    <img class="plant-image w-full h-full transition-transform duration-300 hover:scale-105" src="https://placehold.co/600x600/f0f9ff/1d4ed8?text=Periwinkle" alt="Image of a Periwinkle Plant">
+                </div>
+                <div class="ml-4 flex-grow">
+                    <h2 class="text-base font-bold text-blue-400 mb-1">periwinkle plant</h2>
+                </div>
+            </a>
+
+            <a href="fiddle-leaf-fig.html" class="plant-card flex items-center bg-gray-800 rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300 p-4"
+               data-search-terms="banana tree">
+                <div class="overflow-hidden rounded-lg w-24 h-24 flex-shrink-0">
+                    <img class="plant-image w-full h-full transition-transform duration-300 hover:scale-105" src="https://placehold.co/600x600/e9d5ff/8b5cf6?text=Banana+Tree" alt="Image of a Fiddle Leaf Fig">
+                </div>
+                <div class="ml-4 flex-grow">
+                    <h2 class="text-base font-bold text-purple-400 mb-1">banana tree</h2>
+                </div>
+            </a>
+
+            <a href="monstera-deliciosa.html" class="plant-card flex items-center bg-gray-800 rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300 p-4"
+               data-search-terms="apple tree">
+                <div class="overflow-hidden rounded-lg w-24 h-24 flex-shrink-0">
+                    <img class="plant-image w-full h-full transition-transform duration-300 hover:scale-105" src="https://placehold.co/600x600/dbeafe/1e40af?text=Apple+Tree" alt="Image of a Monstera Deliciosa">
+                </div>
+                <div class="ml-4 flex-grow">
+                    <h2 class="text-base font-bold text-green-400 mb-1">apple tree</h2>
+                </div>
+            </a>
+
+            <a href="plantopediagrape.html" class="plant-card flex items-center bg-gray-800 rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300 p-4"
+               data-search-terms="grape vine">
+                <div class="overflow-hidden rounded-lg w-24 h-24 flex-shrink-0">
+                    <img class="plant-image w-full h-full transition-transform duration-300 hover:scale-105" src="https://placehold.co/600x600/fecaca/991b1b?text=Grape+Vine" alt="Image of a Snake Plant">
+                </div>
+                <div class="ml-4 flex-grow">
+                    <h2 class="text-base font-bold text-red-400 mb-1">grape vine</h2>
+                </div>
+            </a>
+
+            <a href="pothos.html" class="plant-card flex items-center bg-gray-800 rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300 p-4"
+               data-search-terms="hibiscus plant">
+                <div class="overflow-hidden rounded-lg w-24 h-24 flex-shrink-0">
+                    <img class="plant-image w-full h-full transition-transform duration-300 hover:scale-105" src="https://placehold.co/600x600/fef08a/a16207?text=Hibiscus+Plant" alt="Image of a Pothos Plant">
+                </div>
+                <div class="ml-4 flex-grow">
+                    <h2 class="text-base font-bold text-yellow-400 mb-1">hibiscus plant</h2>
+                </div>
+            </a>
+
+        </main>
+
+        <!-- Footer Section -->
+        <footer class="mt-auto text-center p-4 text-gray-400 text-sm">
+            <p>&copy; 2025 Plantopedia. All rights reserved.</p>
+        </footer>
+
+    </div>
+
+    <!-- JavaScript for the search functionality -->
+    <script>
+        /**
+         * Filters the plant cards based on the text entered into the search bar.
+         * This function is triggered by the 'oninput' event of the search input field.
+         */
+        function filterPlants() {
+            // Get the value from the search bar and convert to lowercase for case-insensitive search
+            const searchInput = document.getElementById('search-bar').value.toLowerCase();
+
+            // Get all the plant cards
+            const plantCards = document.querySelectorAll('.plant-card');
+
+            // Loop through each card and check if it matches the search input
+            plantCards.forEach(card => {
+                // Get the search terms from the data-search-terms attribute
+                const searchTerms = card.getAttribute('data-search-terms').toLowerCase();
+
+                // If the search terms contain the user's input, show the card
+                if (searchTerms.includes(searchInput)) {
+                    card.style.display = ''; // Use an empty string to revert to the default display
+                } else {
+                    card.style.display = 'none'; // Hide the card
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>
+

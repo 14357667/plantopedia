@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plantopedia - All About Mangoes</title>
+    <!-- Load Tailwind CSS from CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom CSS for the rainbow border effect on the logo island */
+        .logo-island {
+            position: relative;
+            overflow: hidden;
+        }
+        .logo-island::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            z-index: -1;
+            background: conic-gradient(from 0deg, red, yellow, lime, cyan, blue, magenta, red);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<!-- The body is styled with a dark background and light text for a consistent dark mode theme -->
+<body class="bg-gray-900 text-gray-200 flex flex-col min-h-screen">
+
+
+<!-- Dynamic Island Topbar - Matches the other pages for a cohesive look -->
+    <div class="fixed bottom-5 right-0% left-0% flex justify-between items-center z-50">
+
+        <!-- Navigation Links Island -->
+       <br> <div class="bg-black text-white px-6 py-3 rounded-full shadow-lg">
+            <ul class="flex space-x-6">
+                <li>
+                    <!-- The Home link -->
+      <a href="plantopedia.html" class="bg-red-400 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-green-700 transition-colors duration-200 text-lg">
+       home
+        </a>
+                </li>
+                <li>
+                    <!-- The Blog link -->
+                   <a href="plantopediablog.html" class="bg-red-400 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-green-700 transition-colors duration-200 text-lg">
+       blog
+        </a>
+                </li>
+                <li>
+                    <!-- The News link -->
+                  <a href="plantopedianews.html" class="bg-red-400 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-green-700 transition-colors duration-200 text-lg">
+       news
+        </a>
+                       
+                   
+                </li>
+                
+            </ul>
+        </div>
+    </div>
+    <!-- Main Content Container -->
+    <div class="flex-grow container mx-auto p-4 md:p-8 flex flex-col items-center pt-32">
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-6xl font-extrabold text-green-400 mb-4">The Magical Mango</h1>
+            <p class="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto">Discover the history, varieties, and benefits of the world's most beloved tropical fruit.</p>
+        </header>
+
+        <!-- Main content sections -->
+        <main class="w-full max-w-6xl">
+            <!-- Introduction Section -->
+            <section class="mb-12">
+                <div class="bg-gray-800 rounded-xl shadow-lg p-8">
+                    <h2 class="text-3xl font-bold text-white mb-4">A Taste of the Tropics</h2>
+                    <p class="text-gray-300 leading-relaxed">
+                        Known as the "king of fruits," the mango is a luscious and juicy stone fruit. Native to South Asia, the mango has been cultivated for thousands of years and is now grown in tropical and subtropical regions around the world. With its rich, sweet flavor and a vibrant golden-orange flesh, it is a fruit that symbolizes sunshine and celebration in many cultures.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Mango Varieties Section -->
+            <section class="mb-12">
+                <h2 class="text-3xl font-bold text-green-400 mb-6 text-center">Popular Varieties</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Alphonso Mango Card -->
+                    <div class="bg-gray-800 rounded-xl shadow-lg p-6 text-center">
+                        <img src="https://placehold.co/400x300/2d3748/a0aec0?text=Alphonso+Mango" alt="Alphonso Mango" class="rounded-lg mb-4 w-full h-48 object-cover">
+                        <h3 class="text-xl font-semibold text-white mb-2">Alphonso</h3>
+                        <p class="text-gray-400 text-sm">Often considered the finest mango, known for its buttery texture and sweet, non-fibrous pulp.</p>
+                    </div>
+
+                    <!-- Carabao Mango Card -->
+                    <div class="bg-gray-800 rounded-xl shadow-lg p-6 text-center">
+                        <img src="https://placehold.co/400x300/2d3748/a0aec0?text=Carabao+Mango" alt="Carabao Mango" class="rounded-lg mb-4 w-full h-48 object-cover">
+                        <h3 class="text-xl font-semibold text-white mb-2">Carabao</h3>
+                        <p class="text-gray-400 text-sm">Also known as the Philippine mango, famous for its intense sweetness and vibrant color.</p>
+                    </div>
+
+                    <!-- Tommy Atkins Mango Card -->
+                    <div class="bg-gray-800 rounded-xl shadow-lg p-6 text-center">
+                        <img src="https://placehold.co/400x300/2d3748/a0aec0?text=Tommy+Atkins+Mango" alt="Tommy Atkins Mango" class="rounded-lg mb-4 w-full h-48 object-cover">
+                        <h3 class="text-xl font-semibold text-white mb-2">Tommy Atkins</h3>
+                        <p class="text-gray-400 text-sm">A large, firm mango with a long shelf life, it's one of the most commercially grown varieties.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Health Benefits Section -->
+            <section class="mb-12">
+                <div class="bg-gray-800 rounded-xl shadow-lg p-8">
+                    <h2 class="text-3xl font-bold text-white mb-4">Nutritional Powerhouse</h2>
+                    <ul class="list-disc list-inside space-y-2 text-gray-300 ml-4">
+                        <li>Rich in **Vitamins A and C**, crucial for eye health and immune function.</li>
+                        <li>High in antioxidants like **quercetin, isoquercitrin, and fisetin** that help protect the body.</li>
+                        <li>Contains dietary fiber which aids in healthy digestion.</li>
+                        <li>A good source of **potassium**, important for heart health.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- How to Grow Section -->
+            <section class="mb-12">
+                <div class="bg-gray-800 rounded-xl shadow-lg p-8">
+                    <h2 class="text-3xl font-bold text-white mb-4">Growing Your Own Mango Tree</h2>
+                    <p class="text-gray-300 leading-relaxed">
+                        Growing a mango tree from seed is a rewarding process, though it requires patience. It's best to use a fresh, healthy seed from a ripe mango. First, carefully remove the fleshy fruit from the seed and then use a sharp knife to carefully open the hard outer husk. Remove the bean-like seed inside and plant it in well-draining soil in a sunny spot. With plenty of sun and water, your tree will begin to sprout!
+                    </p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="mt-auto text-center p-4 text-gray-400 text-sm">
+        <p>&copy; 2025 Plantopedia. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
